@@ -27,6 +27,38 @@
         "url": "https://mastodon.social/@gokayburuc/115966294026093918",
         "published": "2026-01-27",
         "text": "@yvg AI always selects samples at the peak of the normal distribution curve.If your sample is either at the forward or backward point in the distribution, it will not present this as the optimum solution. In other words, artificial intelligence can sometimes overlook very good examples, and sometimes it can offer overly complex solutions for very simple ones.At this point, programmers who are familiar with the systems and know what each code does have a bigger role to play."
+      },
+      {
+        "name": "Christian Tietze",
+        "profile": "https://mastodon.social/@ctietze",
+        "avatar": "/assets/avatars/acc1bff887d1c881.jpg",
+        "url": "https://mastodon.social/@ctietze/117755836322200293",
+        "published": "2026-12-09",
+        "text": "@yvg Mein Anliegen wäre nun, die Konsistenz zu behalten, aber den Inhalt vollumfänglich auszutauschen :D"
+      },
+      {
+        "name": "Yves Van Goethem",
+        "profile": "https://indieweb.social/@yvg",
+        "avatar": "/assets/avatars/2c22b564d0d93249.jpg",
+        "url": "https://indieweb.social/@yvg/117755914801287917",
+        "published": "2026-12-09",
+        "text": "@ctietze Mein einziges Projekt das ich potentiel umschreiben würde ist ToastTV https://toasttv.eu/ — Hab leider immer wider OOM probleme auf mein RPi Zero 2 W — und seit dem ich das gevibet habe, haben sich Claude und Antigravity drastisch verbessert. Vielleicht ein Projekt zwischen Weinachten und Silvester ;b\n  ToastTV - The Anti-Algorithm for Tired Parents"
+      },
+      {
+        "name": "Christian Tietze",
+        "profile": "https://mastodon.social/@ctietze",
+        "avatar": "/assets/avatars/acc1bff887d1c881.jpg",
+        "url": "https://mastodon.social/@ctietze/117756161235299588",
+        "published": "2026-12-09",
+        "text": "@yvg ich fände ja super gut, wenn du Captain Disillusion artig auch noch Moderationsvideos dazwischen machst :)\n\nCooles Projekt. \n\n(Antigravity immer noch? Google Gemini NEON?)"
+      },
+      {
+        "name": "Yves Van Goethem",
+        "profile": "https://indieweb.social/@yvg",
+        "avatar": "/assets/avatars/2c22b564d0d93249.jpg",
+        "url": "https://indieweb.social/@yvg/117756210567039084",
+        "published": "2026-12-09",
+        "text": "@ctietze Das hab ich damals mit Antigravity gevibet.\nMeine Kids lieben es 😆 aber neustarts wegen OOM nerven :b"
       }
     ],
     "applause": [
