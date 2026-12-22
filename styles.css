@@ -1,11 +1,16 @@
-/* Grids: 28px phone, 32px tablet, 37px desktop. Every line-height and margin
+/* Grids: 28px phone, 32px from the tablet up. Every line-height and margin
    is a whole multiple of its grid. Fixed sizes only, switched at breakpoints.
    Spacing per document: 0 inside a unit, 1u between siblings, 2u between
-   groups. Fonts self-hosted, nothing loaded off-origin. */
+   groups. Fonts self-hosted, nothing loaded off-origin.
+
+   The reading face is Crimson Pro: old-style like a Garamond, but drawn for
+   screens. Its thin strokes are half again as thick, its capitals are short
+   enough that a line full of GCP, API and DNS does not shout, and its
+   ascenders are compact, so 24px sits in a 32px line. */
 
 @font-face {
-  font-family: "EB Garamond";
-  src: url("/fonts/EBGaramond-var-latin.woff2") format("woff2");
+  font-family: "Crimson Pro";
+  src: url("/fonts/CrimsonPro-var-latin.woff2") format("woff2");
   font-weight: 400 800;
   font-style: normal;
   font-display: swap;
@@ -15,14 +20,46 @@
 }
 
 @font-face {
-  font-family: "EB Garamond";
-  src: url("/fonts/EBGaramond-var-latin-ext.woff2") format("woff2");
+  font-family: "Crimson Pro";
+  src: url("/fonts/CrimsonPro-var-latin-ext.woff2") format("woff2");
   font-weight: 400 800;
   font-style: normal;
   font-display: swap;
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
     U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
     U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* A real italic. Without these two the browser slants the roman. */
+@font-face {
+  font-family: "Crimson Pro";
+  src: url("/fonts/CrimsonPro-Italic-var-latin.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Crimson Pro";
+  src: url("/fonts/CrimsonPro-Italic-var-latin-ext.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* What shows until Crimson Pro has loaded. Georgia runs 11% wider, so it is
+   scaled down to the same width per character: lines break in the same
+   places and the page does not jump when the real face arrives. */
+@font-face {
+  font-family: "Crimson Pro Fallback";
+  src: local("Georgia");
+  size-adjust: 90%;
 }
 
 @font-face {
@@ -58,8 +95,9 @@
   --mark: #fae9f5;
   --note: #e9edfa;
 
-  /* Antialiasing thins strokes. That suits ink on cream and works against
-     a delicate serif on a dark ground, so it is a token, not a constant. */
+  /* Antialiasing thins strokes. Crimson Pro is sturdy enough to take it on
+     both grounds, and needs it on the dark one: without it, light text on
+     dark swells to a semibold. Still a token, so print can switch it off. */
   --smoothing: antialiased;
   --smoothing-moz: grayscale;
 
@@ -68,7 +106,7 @@
   --heart: "🖤";
 
   --sans: "Public Sans", system-ui, -apple-system, sans-serif;
-  --serif: "EB Garamond", Georgia, serif;
+  --serif: "Crimson Pro", "Crimson Pro Fallback", Georgia, serif;
 }
 
 /* --- dark: Warmlight ---
@@ -93,8 +131,8 @@
     --mark: #33252c;
     --note: #222936;
 
-    --smoothing: auto;
-    --smoothing-moz: auto;
+    --smoothing: antialiased;
+    --smoothing-moz: grayscale;
     --heart: "🤍";
   }
 }
@@ -110,8 +148,8 @@
   --mark: #33252c;
   --note: #222936;
 
-  --smoothing: auto;
-  --smoothing-moz: auto;
+  --smoothing: antialiased;
+  --smoothing-moz: grayscale;
   --heart: "🤍";
 }
 
@@ -195,7 +233,7 @@ main [id] { scroll-margin-top: 112px; }
 nav .bar {
   position: relative;
   width: 90vw;
-  max-width: 720px;
+  max-width: 640px;
   margin: 0 auto;
 }
 
@@ -291,10 +329,10 @@ footer .cookies::after { content: " " var(--heart); }
 
 main {
   font-family: var(--serif);
-  font-size: 19px;
+  font-size: 20px;
   line-height: 28px;
   width: 90vw;
-  max-width: 720px;
+  max-width: 640px;
   margin: 0 auto;
   padding: 56px 0 28px;
 }
@@ -305,19 +343,26 @@ main a {
   text-underline-offset: 2px;
 }
 
-/* Leading 2u + margin 1u, so any line count lands on the grid. The old 42px
-   leading only worked when the title happened to wrap to an odd number of
-   lines, and on a phone most of them wrap to two. */
+/* Leading 1u + margin 1u, so any line count lands on the grid. On a phone
+   most titles wrap, and 2u between the lines pulled a title apart. Set
+   solid instead: this face's ascender and descender together are 0.89em,
+   so 30px in a 28px line still leaves air between the lines. */
 main h1 {
-  font-size: 34px;
-  line-height: 56px;
+  font-size: 30px;
+  line-height: 28px;
   font-weight: 600;
   letter-spacing: -0.011em;
   margin-bottom: 28px;
 }
 
-main h2 { font-size: 26px; line-height: 28px; font-weight: 600; margin-top: 56px; }
-main h3 { font-size: 21px; line-height: 28px; font-weight: 600; margin-top: 28px; }
+main h2 { font-size: 24px; line-height: 28px; font-weight: 600; margin-top: 56px; }
+main h3 { font-size: 20px; line-height: 28px; font-weight: 600; margin-top: 28px; }
+
+/* Old-style figures in running text: 2025 sits in a sentence like a word
+   instead of standing up like capitals. Headings and tables keep lining
+   figures. */
+main p,
+main li { font-variant-numeric: oldstyle-nums; }
 
 /* even out the lines rather than filling the first and stubbing the last */
 main h1,
@@ -327,7 +372,7 @@ main h3 { text-wrap: balance; }
 main p,
 main li { text-wrap: pretty; }
 
-/* the phone measure is 46 characters, the floor, so the rag is worst there */
+/* the phone measure is 44 characters, the floor, so the rag is worst there */
 main p,
 main li {
   -webkit-hyphens: auto;
@@ -825,16 +870,17 @@ main .responses h2:first-child { margin-top: 0; }
 
 @media (min-width: 600px) {
   main {
-    font-size: 22px;
+    font-size: 24px;
     line-height: 32px;
-    max-width: 620px;   /* 68 characters */
+    max-width: 640px;   /* 67 characters */
     padding: 64px 0 32px;
   }
 
-  /* leading 2u, margin 1u */
-  main h1 { font-size: 44px; line-height: 64px; margin-bottom: 32px; }
-  main h2 { font-size: 34px; line-height: 64px; margin-top: 64px; }
-  main h3 { font-size: 26px; line-height: 32px; margin-top: 32px; }
+  /* h1: leading 2u, margin 1u. h2 and h3: leading 1u, so a heading sits
+     2u from the section before it and 1u from its own text. */
+  main h1 { font-size: 52px; line-height: 64px; letter-spacing: -0.015em; margin-bottom: 32px; }
+  main h2 { font-size: 30px; line-height: 32px; margin-top: 64px; }
+  main h3 { font-size: 24px; line-height: 32px; margin-top: 32px; }
 
   main p,
   main ul,
@@ -887,7 +933,12 @@ main .responses h2:first-child { margin-top: 0; }
   .archive time { flex: 0 0 128px; font-size: 15px; line-height: 32px; }
 }
 
-/* --- reading: desktop, 37px unit ---
+/* --- reading: desktop, same 32px unit ---
+   The text is the tablet's: 24px on 32px is already 67 characters a line,
+   and a larger tier only made the page longer. A desktop gets more air
+   above the article, 3u instead of 2u, and nothing else.
+
+
    Height guard: a Pro Max or Plus iPhone in landscape is over 900px wide but
    only ~430px tall, and 111px of top padding on that is a quarter of the
    screen. Those fall back to the tablet tier, which fits them.
@@ -900,49 +951,7 @@ main .responses h2:first-child { margin-top: 0; }
    every iPad in both, so nothing straddles it. */
 
 @media (min-width: 900px) and (min-height: 500px) {
-  main {
-    font-size: 26px;
-    line-height: 37px;
-    max-width: 720px;
-    padding: 111px 0 37px;
-  }
-
-  /* leading 2u, margin 1u */
-  main h1 { font-size: 58px; line-height: 74px; margin-bottom: 37px; }
-  main h2 { font-size: 45px; line-height: 74px; margin-top: 74px; }
-  main h3 { font-size: 32px; line-height: 37px; margin-top: 37px; }
-
-  main p,
-  main ul,
-  main ol,
-  main dl,
-  main blockquote { margin-top: 37px; }
-
-  main hr { margin: 36px 0 37px; }
-  main .responses { margin-top: 74px; padding-top: 36px; }
-  main .responses h2 { line-height: 37px; margin-top: 74px; }
-  main .responses h2:first-child { margin-top: 0; }
-  main pre { margin-top: 37px; padding: 18px 16px; }
-  main table,
-  main .table-scroll { margin-top: 37px; }
-  main figure.diagram { margin-top: 37px; }
-  main figure.diagram figcaption { font-size: 17px; line-height: 37px; }
-  main table { font-size: 17px; line-height: 37px; }
-  main thead th { font-size: 14px; padding-bottom: 36px; }
-  main tbody tr:first-child td { padding-top: 37px; }
-  main .table-scroll > table { margin-top: 0; }
-  p.info { padding: 18px 16px; font-size: 17px; line-height: 26px; }
-
-  main > p:first-child { line-height: 37px; margin-bottom: 37px; }
-
-  /* 148 photo + 37 below = 185 = 5u */
-  .greeting { gap: 28px; margin-bottom: 37px; }
-  .portrait { width: 148px; height: 148px; margin-bottom: 37px; }
-  .postlist li + li { margin-top: 37px; }
-  .postlist .meta { font-size: 16px; line-height: 37px; }
-
-  .archive li + li { margin-top: 37px; }
-  .archive time { flex: 0 0 136px; font-size: 16px; line-height: 37px; }
+  main { padding: 96px 0 32px; }
 }
 
 /* --- CV: 28px unit at every width ---
