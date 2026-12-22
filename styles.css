@@ -379,6 +379,14 @@ main li {
   hyphens: auto;
 }
 
+/* A link is never hyphenated. Most are names, and a name cut in two with
+   its underline in two pieces ("flu-" / "ado") reads as two links. A link
+   of several words still wraps between them. */
+main a {
+  -webkit-hyphens: none;
+  hyphens: none;
+}
+
 main p,
 main ul,
 main ol,
