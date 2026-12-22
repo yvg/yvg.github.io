@@ -153,6 +153,14 @@ const marked = new Marked().use(
     // the wrapper.
     paragraph(text) {
       return text.startsWith('<figure') && text.endsWith('</figure>') ? `${text}\n` : false;
+    },
+    // A table cannot wrap below its longest words, and on a narrow phone
+    // that is wider than the column: it then widened the whole page. The
+    // wrapper is the scroll container styles.css has a rule for; tabindex
+    // lets a keyboard scroll it.
+    table(header, body) {
+      const rows = body ? `<tbody>${body}</tbody>` : '';
+      return `<div class="table-scroll" tabindex="0"><table>\n<thead>\n${header}</thead>\n${rows}</table></div>\n`;
     }
   }
 })
